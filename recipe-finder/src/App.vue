@@ -1,7 +1,13 @@
 <script setup>
-import HelloWorld from './components/HelloWorld.vue'
+import nav from './components/nav.vue'
 </script>
 
 <template>
-  <HelloWorld />
+  <router-view/>
 </template>
+
+<script>
+  export default {
+    name: 'App',
+  }
+  </script>
