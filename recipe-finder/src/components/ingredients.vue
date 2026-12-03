@@ -4,7 +4,7 @@
   </section>
   <section>
     <input type="text" v-model="data.newIngredient" placeholder="Title" />
-    <button @click="add" @disabled="!data.newIgredient">Add</button>
+    <button @click="add" @disabled="!data.newIngredient">Add</button>
   </section>
   <section>
     <template v-if="!data.ingredients.length">
