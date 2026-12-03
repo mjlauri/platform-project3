@@ -1,11 +1,11 @@
 import { createWebHistory, createRouter } from "vue-router";
-import Home from "./components/Home.vue";
-import Ingredients from "./components/Ingredients.vue";
-import Recipes from "./components/Recipes.vue";
+import home from "./components/home.vue";
+import ingredients from "./components/ingredients.vue";
+import recipes from "./components/recipes.vue";
 const history = createWebHistory();
 const routes = [
-  { path: "/", component: Home },
-  { path: "/ingredients", component: Ingredients },
-  { path: "/recipes", component: Recipes },
+  { path: "/home", component: home },
+  { path: "/ingredients", component: ingredients },
+  { path: "/recipes", component: recipes },
 ];
 const router = createRouter({ history, routes });
