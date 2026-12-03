@@ -9,3 +9,5 @@ const routes = [
   { path: "/recipes", component: Recipes },
 ];
 const router = createRouter({ history, routes });
+
+export default router;
