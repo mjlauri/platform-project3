@@ -1,13 +1,18 @@
-<script setup>
-import nav from './components/nav.vue'
-</script>
-
 <template>
+  <nav />
+  <main>
+
   <router-view/>
+
+  </main>
 </template>
 
 <script>
+  import nav from './components/nav.vue';
   export default {
     name: 'App',
-  }
-  </script>
+    components:  {
+      nav
+    }
+  };
+</script>
