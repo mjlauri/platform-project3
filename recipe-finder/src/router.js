@@ -4,9 +4,9 @@ import ingredients from "./components/ingredients.vue";
 import recipes from "./components/recipes.vue";
 const history = createWebHistory();
 const routes = [
-  { path: "/", component: Home },
-  { path: "/ingredients", component: Ingredients },
-  { path: "/recipes", component: Recipes },
+  { path: "/", component: home },
+  { path: "/ingredients", component: ingredients },
+  { path: "/recipes", component: recipes },
 ];
 const router = createRouter({ history, routes });
 
