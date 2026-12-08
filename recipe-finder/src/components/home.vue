@@ -1,5 +1,7 @@
 <template>
-    <section>
-        <h1>home.vue</h1>
-    </section>
+  <h1>Welcome to Vite Recipe Book</h1>
 </template>
+
+<script>
+    export default {};
+</script>
