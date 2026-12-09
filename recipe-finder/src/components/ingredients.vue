@@ -7,7 +7,7 @@
     <button @click="add" :disabled="!data.newIngredient">Add</button>
   </section>
   <section>
-    <template v-if="!data.ingredients.length">
+    <template v-if="!ingredients.length">
       <h1>No ingredients found</h1>
     </template>
     <template v-else>
@@ -19,8 +19,8 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="ingredient in filteredIngredients" :key="ingredient">
-            <td>{{ingredient}}</td>
+          <tr v-for="ingredient in filteredIngredients" :key="ingredient.id">
+            <td>{{ ingredient.name }}</td>
             <td>
               <button @click="update(ingredient)">Update</button>
               <button @click="remove(ingredient)">Delete</button>
@@ -34,42 +34,33 @@
 
 <script>
 import { reactive, computed } from "vue";
+import { useStore } from "../store";
+
 export default {
   setup() {
-    const data = reactive({
-      ingredients: [],
-      filter: "",
-      newIngredient: ""
-    });
+    const store = useStore();
+    const ingredients = store.ingredients;
+    const data = reactive({ filter: "", newIngredient: "" });
+
     const filteredIngredients = computed(() =>
-      data.ingredients
-        .filter(ingredient => !data.filter || ingredient.includes(data.filter))
-        .sort((a, b) => (a > b ? 1 : a < b ? -1 : 0))
-    );
-    const add = ingredient => {
-      if (
-        !data.newIngredient ||
-        data.ingredients.some(ingredient => ingredient === data.newIngredient)
+      ingredients.value.filter(
+        i => !data.filter || i.name.toLowerCase().includes(data.filter.toLowerCase())
       )
-        return;
-      data.ingredients = [...data.ingredients, data.newIngredient];
+    );
+
+    const add = () => {
+      const name = data.newIngredient.trim();
+      if (!name || ingredients.value.some(i => i.name === name)) return;
+      store.addIngredient(name);
       data.newIngredient = "";
     };
     const update = ingredient => {
-      data.newIngredient = ingredient;
+      data.newIngredient = ingredient.name;
       remove(ingredient);
     };
-    const remove = ingredient =>
-      (data.ingredients = data.ingredients.filter(
-        filterIngredient => ingredient !== filterIngredient
-      ));
-    return {
-      filteredIngredients,
-      data,
-      add,
-      update,
-      remove
-    };
+    const remove = ingredient => store.removeIngredient(ingredient);
+
+    return { ingredients, filteredIngredients, data, add, update, remove };
   }
 };
 </script>

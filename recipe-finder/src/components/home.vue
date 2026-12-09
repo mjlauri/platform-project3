@@ -1,10 +1,10 @@
 <template>
   <div>
-    <h1>Vite Recipe Finder</h1>
+    <h1>Vite Recipe Book</h1>
 
     <Ingredients />
     <Recipes />
-    
+
   </div>
 </template>
 

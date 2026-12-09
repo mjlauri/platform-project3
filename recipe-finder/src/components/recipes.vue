@@ -40,7 +40,7 @@
   </section>
   <section>
     <template v-if="!data.recipes.length">
-      <h1>No recipes found</h1>
+      <h3>No recipes found</h3>
     </template>
     <template v-else>
       <table>
@@ -52,7 +52,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr v-for="recipe in data.recipes" :key="recipe.id">
+          <tr v-for="recipe in filteredRecipes" :key="recipe.id">
             <td>{{recipe.id}}</td>
             <td>{{recipe.name}}</td>
             <td>
@@ -105,11 +105,15 @@ export default {
       newIngredient: "",
       viewRecipe: {}
     });
-    const filteredRecipes = computed(() =>
-      data.recipes.filter(
-        recipe => !data.filter || JSON.stringify(recipe).includes(data.filter)
-      )
+    const filteredRecipes = computed(() => {
+  const f = data.filter.toLowerCase();
+    return data.recipes.filter(
+    recipe =>
+      !f ||
+      recipe.name.toLowerCase().includes(f) ||
+      recipe.ingredients.some(i => i.name.toLowerCase().includes(f))
     );
+  });
     const add = recipe => {
       store.addRecipe(recipe);
       data.newRecipe = { name: "", ingredients: [] };
@@ -121,6 +125,7 @@ export default {
     };
     const remove = recipe => {
       store.removeRecipe(recipe);
+      if (data.viewRecipe === recipe) data.viewRecipe = {};
     };
     const hide = () => {
       data.viewRecipe = {};
