@@ -1,9 +1,9 @@
 <template>
   <section>
-    <input type="text" v-model="data.filter" placeholder="Type something to filter the list" />
+    <input type="text" v-model="data.filter" placeholder="Search Recipes" />
   </section>
   <section>
-    <input type="text" v-model="data.newRecipe.name" placeholder="Name" />
+    <input type="text" v-model="data.newRecipe.name" placeholder="Add New Recipe" />
     <br />
     <select v-model="data.newIngredient">
       <option value></option>
@@ -20,14 +20,11 @@
     <table>
       <thead>
         <tr>
-          <th>#</th>
-          <th>Name</th>
-          <th></th>
+          <th>Ingredient Name</th>
         </tr>
       </thead>
       <tbody>
         <tr v-for="ingredient in data.newRecipe.ingredients" :key="ingredient.id">
-          <td>{{ingredient.id}}</td>
           <td>{{ingredient.name}}</td>
           <td>
             <button @click="removeIngredient(ingredient)">Remove</button>

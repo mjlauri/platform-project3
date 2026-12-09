@@ -1,9 +1,9 @@
 <template>
   <section>
-    <input type="text" v-model="data.filter" placeholder="Type something to filter the list" />
+    <input type="text" v-model="data.filter" placeholder="Search Ingredients" />
   </section>
   <section>
-    <input type="text" v-model="data.newIngredient" placeholder="Title" />
+    <input type="text" v-model="data.newIngredient" placeholder="Add New Ingredient" />
     <button @click="add" :disabled="!data.newIngredient">Add</button>
   </section>
   <section>
