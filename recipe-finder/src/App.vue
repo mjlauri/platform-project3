@@ -1,18 +1,16 @@
 <template>
   <nav />
   <main>
-
-  <router-view/>
-
+    <router-view/>
   </main>
 </template>
 
 <script>
-  import nav from './components/nav.vue';
+  import Nav from './components/NavBar.vue';
   export default {
     name: 'App',
     components:  {
-      nav
+      Nav
     }
   };
 </script>

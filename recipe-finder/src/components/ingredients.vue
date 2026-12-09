@@ -4,7 +4,7 @@
   </section>
   <section>
     <input type="text" v-model="data.newIngredient" placeholder="Title" />
-    <button @click="add" @disabled="!data.newIngredient">Add</button>
+    <button @click="add" :disabled="!data.newIngredient">Add</button>
   </section>
   <section>
     <template v-if="!data.ingredients.length">
@@ -43,7 +43,7 @@ export default {
     });
     const filteredIngredients = computed(() =>
       data.ingredients
-        .filter(ingredient => !data.filter || iingredient.includes(data.filter))
+        .filter(ingredient => !data.filter || ingredient.includes(data.filter))
         .sort((a, b) => (a > b ? 1 : a < b ? -1 : 0))
     );
     const add = ingredient => {
