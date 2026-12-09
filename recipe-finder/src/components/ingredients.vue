@@ -8,7 +8,7 @@
   </section>
   <section>
     <template v-if="!ingredients.length">
-      <h1>No ingredients found</h1>
+      <h3>No ingredients found</h3>
     </template>
     <template v-else>
       <table>
