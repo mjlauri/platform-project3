@@ -43,14 +43,12 @@
       <table>
         <thead>
           <tr>
-            <th>#</th>
-            <th>Name</th>
+            <th>Recipes</th>
             <th></th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="recipe in filteredRecipes" :key="recipe.id">
-            <td>{{recipe.id}}</td>
             <td>{{recipe.name}}</td>
             <td>
               <button @click="view(recipe)">View</button>
@@ -67,19 +65,14 @@
       <strong>Name:</strong>
       {{data.viewRecipe.name}}
     </p>
-    <p>
-      <strong>Ingredients</strong>
-    </p>
     <table>
       <thead>
         <tr>
-          <th>#</th>
-          <th>Name</th>
+          <th>Ingredients</th>
         </tr>
       </thead>
       <tbody>
         <tr v-for="ingredient in data.viewRecipe.ingredients" :key="ingredient.id">
-          <td>{{ingredient.id}}</td>
           <td>{{ingredient.name}}</td>
         </tr>
       </tbody>
