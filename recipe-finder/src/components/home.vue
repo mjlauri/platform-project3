@@ -1,14 +1,21 @@
 <template>
-  <div>
+  <header class="header">
     <h1>Vite Recipe Finder</h1>
-    <h3>A recipebook website made with Vue/Vite! Search saved recipes in the search bar, add new ingredients to the database below, and store recipes by selecting required ingredients and adding the recipe name.</h3>
-    <h3>Made with <3 by Mia Lauri & Carly McCorry @ Villanova CSC 2300</h3>
+    <p>Search your saved recipes, add ingredients, and build new recipes from them.</p>
+  </header>
 
-  </div>
-  <div>
-    <Ingredients />
-    <Recipes />
-  </div>
+  <main class="content">
+    <section class="panel">
+      <h2>Ingredients</h2>
+      <Ingredients />
+    </section>
+    <section class="panel">
+      <h2>Recipes</h2>
+      <Recipes />
+    </section>
+  </main>
+
+  <footer>Made with <3 by Mia Lauri & Carly McCorry @ Villanova CSC 2300</footer>
 </template>
 
 <script>
