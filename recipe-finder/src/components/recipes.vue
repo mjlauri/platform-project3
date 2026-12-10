@@ -57,7 +57,7 @@
 </template>
 
 <script>
-import { reactive, computed } from "vue";
+import { reactive, computed, watch } from "vue";
 import { useStore } from "../store";
 
 export default {
@@ -70,6 +70,21 @@ export default {
       newRecipe: { name: "", ingredients: [] },
       newIngredient: ""
     });
+
+    // Clean out ingredients that have been deleted
+    watch(
+      () => data.ingredients.map(i => i && i.id),
+      ids => {
+        const exists = i => i && ids.includes(i.id);
+
+        data.newRecipe.ingredients = data.newRecipe.ingredients.filter(exists);
+        data.recipes.forEach(recipe => {
+          recipe.ingredients = recipe.ingredients.filter(exists);
+        });
+        if (!ids.includes(data.newIngredient)) data.newIngredient = "";
+      },
+      { immediate: true }
+    );
 
     const filteredRecipes = computed(() => {
       const f = data.filter.toLowerCase();
