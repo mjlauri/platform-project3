@@ -15,7 +15,7 @@
     </section>
   </main>
 
-  <footer>Made with &lt;3 by Mia Lauri & Carly McCorry @ Villanova CSC 2300</footer>
+  <footer>Made with &lt;3 by Mia Lauri & Carly McCorry @ Villanova CSC 2053</footer>
   <footer>
     Modified from
     <a href="https://medium.com/weekly-webtips/lets-build-a-recipe-app-using-vue-3-andvite-6cbfb54cfca1" target="_blank" rel="noopener noreferrer">this recipe app tutorial</a>
